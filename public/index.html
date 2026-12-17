@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Usage Dashboard</title><style>
+body{font-family:system-ui;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:1100px;margin:auto;padding:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.card{background:#1e293b;padding:18px;border-radius:14px}
+.big{font-size:32px;font-weight:700}.muted{color:#94a3b8}select,input{padding:9px;border-radius:8px;margin:4px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:14px;overflow:hidden}td,th{padding:11px;text-align:left;border-bottom:1px solid #334155}
+.alert{background:#7f1d1d;padding:16px;border-radius:14px;margin:16px 0}canvas{background:#1e293b;border-radius:14px;width:100%}
+</style></head><body><main>
+<h1>What needs attention today?</h1><p class="muted">30 days of service usage, cleaned and summarized for a 10-minute morning check.</p>
+<label>Service <select id="service"><option value="all">All services</option></select></label>
+<label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label>
+<div id="alert" class="alert"></div><section class="cards" id="cards"></section>
+<h2>Daily error rate %</h2><canvas id="chart" height="220"></canvas>
+<h2>Services ranked by worsening error rate</h2><table><thead><tr><th>Service</th><th>Last 7d error %</th><th>Change vs first 7d</th><th>Avg p95</th><th>Cost</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Data cleaning notes</h2><ul id="notes"></ul></main>
+<script src="/app.js"></script></body></html>
